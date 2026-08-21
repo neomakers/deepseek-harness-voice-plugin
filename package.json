@@ -1,10 +1,39 @@
 {
-  "name": "deepseek-harness-voice-plugin",
-  "private": true,
+  "name": "dsh-web-voice",
+  "version": "0.1.0",
+  "description": "Local Faster Whisper speech input and Edge TTS playback for the DeepSeek Harness Web UI.",
   "type": "module",
+  "main": "src/index.js",
+  "files": [
+    "src/*.js",
+    "src/*.py",
+    "src/*.css",
+    "src/*.html",
+    "cordis.patch.yml",
+    "README.md",
+    "README_EN.md",
+    "requirements.txt"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "voice",
+    "faster-whisper",
+    "edge-tts"
+  ],
   "devDependencies": {
     "jsdom": "^30.0.1"
   }
