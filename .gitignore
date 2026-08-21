@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+faster-whisper-model/
+faster-whisper-venv/
+.DS_Store
