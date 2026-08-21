@@ -11,26 +11,28 @@ An unofficial local voice plugin for the DeepSeek Harness Web UI.
 
 The project is currently tested mainly on Windows 11 with Python 3.12 and CPU inference. DeepSeek Harness is evolving quickly, so future UI releases may require compatibility updates.
 
-## Quick setup
+## Recommended DSH installation
+
+Install the plugin package directly from GitHub:
 
 ```powershell
-git clone https://github.com/neomakers/deepseek-harness-voice-plugin.git
-cd deepseek-harness-voice-plugin
+dsh plugin --profile web add github:neomakers/deepseek-harness-voice-plugin
+```
 
+This adds the package and its bundle patch to the `web` profile. Then prepare the local Python runtime and model once:
+
+```powershell
 $dshWorkspace = "D:\\dsh-workspace"
 $venv = Join-Path $dshWorkspace "faster-whisper-venv"
 $modelDir = Join-Path $dshWorkspace "faster-whisper-model"
-$pluginDir = Join-Path $env:USERPROFILE ".dsh\\profiles\\web\\plugins\\dsh-web-voice"
+$voicePackage = Join-Path $env:USERPROFILE ".dsh\\profiles\\web\\node_modules\\dsh-web-voice"
 
 New-Item -ItemType Directory -Path $dshWorkspace -Force | Out-Null
 py -3.12 -m venv $venv
 $python = Join-Path $venv "Scripts\\python.exe"
 & $python -m pip install --upgrade pip
-& $python -m pip install -r .\\requirements.txt
+& $python -m pip install -r (Join-Path $voicePackage "requirements.txt")
 & (Join-Path $venv "Scripts\\hf.exe") download Systran/faster-whisper-base --local-dir $modelDir
-
-New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
-Copy-Item -Path ".\\src\\*" -Destination $pluginDir -Recurse -Force
 
 $env:DSH_EDGE_TTS_PYTHON = $python
 $env:DSH_FASTER_WHISPER_PYTHON = $python

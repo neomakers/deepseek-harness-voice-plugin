@@ -11,14 +11,26 @@
 
 项目目前主要在 Windows 11、Python 3.12 和 CPU 推理环境下测试。DeepSeek Harness 仍在快速变化，宿主界面升级后可能需要同步适配。
 
-## 安装
+## 推荐安装：DSH 插件命令
 
-### 1. 下载源码
+当前可以直接从 GitHub 安装插件本体：
 
 ```powershell
-git clone https://github.com/neomakers/deepseek-harness-voice-plugin.git
-cd deepseek-harness-voice-plugin
+dsh plugin --profile web add github:neomakers/deepseek-harness-voice-plugin
 ```
+
+该命令会把插件加入 `web` profile，并自动加载 `cordis.patch.yml`，不再需要手动复制 `src`。安装后仍需按下一节准备一次本地 Python 环境和 Faster Whisper 模型，然后重启 Harness。
+
+## 本地语音环境
+
+### 1. 确定插件目录
+
+```powershell
+$voicePackage = Join-Path $env:USERPROFILE ".dsh\\profiles\\web\\node_modules\\dsh-web-voice"
+Test-Path $voicePackage
+```
+
+输出 `True` 表示插件本体安装成功。
 
 ### 2. 准备本地 Python 环境和模型
 
@@ -33,21 +45,13 @@ New-Item -ItemType Directory -Path $dshWorkspace -Force | Out-Null
 py -3.12 -m venv $venv
 $python = Join-Path $venv "Scripts\\python.exe"
 & $python -m pip install --upgrade pip
-& $python -m pip install -r .\\requirements.txt
+& $python -m pip install -r (Join-Path $voicePackage "requirements.txt")
 & (Join-Path $venv "Scripts\\hf.exe") download Systran/faster-whisper-base --local-dir $modelDir
 ```
 
 模型不会提交到 GitHub。`faster-whisper-base` 体积和 CPU 压力适中；低配置电脑也可以改用 `Systran/faster-whisper-tiny`，但准确率通常较低。
 
-### 3. 安装插件文件
-
-```powershell
-$pluginDir = Join-Path $env:USERPROFILE ".dsh\\profiles\\web\\plugins\\dsh-web-voice"
-New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
-Copy-Item -Path ".\\src\\*" -Destination $pluginDir -Recurse -Force
-```
-
-### 4. 启动 Harness
+### 3. 启动 Harness
 
 在同一个 PowerShell 窗口设置运行路径，然后启动：
 

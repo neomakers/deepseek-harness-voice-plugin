@@ -1,0 +1,5 @@
+# Load the host half from the package root. It registers the local Whisper and
+# Edge TTS routes and injects the browser half into the DSH Web UI.
+- insert:
+    - id: web-voice
+      name: dsh-web-voice
